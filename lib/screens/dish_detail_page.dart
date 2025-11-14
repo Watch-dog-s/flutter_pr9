@@ -1,11 +1,19 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import '../../models/dish.dart';
+import '../../models/allergen.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../providers/cart_provider.dart';
 
 
+class DishDetailsPage extends ConsumerStatefulWidget {
+  final Dish dish;
 
+  const DishDetailsPage({super.key, required this.dish});
 
-class DishDetailsPage extends StatefulWidget {
-
+  @override
+  ConsumerState<DishDetailsPage> createState() => _DishDetailsPageState();
+}
 
 class _DishDetailsPageState extends ConsumerState<DishDetailsPage> {
   int _servings = 1;
@@ -18,10 +26,15 @@ class _DishDetailsPageState extends ConsumerState<DishDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final d = widget.dish;
+    final calories = d.calories * _servings;
+    final protein = d.protein * _servings;
+    final fat = d.fat * _servings;
+    final carbs = d.carbs * _servings;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("Блюдо"),
+        title: Text(d.name),
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -57,8 +70,78 @@ class _DishDetailsPageState extends ConsumerState<DishDetailsPage> {
                   const SizedBox(height: 16),
                   Row(
                     children: [
+                      const Text('Порции:'),
+                      const SizedBox(width: 8),
+                      IconButton(
+                        onPressed: () => _changeServings(-1),
+                        icon: const Icon(Icons.remove),
+                      ),
+                      Text('$_servings'),
+                      IconButton(
+                        onPressed: () => _changeServings(1),
+                        icon: const Icon(Icons.add),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'КБЖУ на $_servings порц.:',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      Chip(label: Text('Ккал: $calories')),
+                      Chip(label: Text('Б: $protein г')),
+                      Chip(label: Text('Ж: $fat г')),
+                      Chip(label: Text('У: $carbs г')),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Аллергены:',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  if (d.allergens.isEmpty)
+                    const Text('Нет аллергенов')
+                  else
+                    Wrap(
+                      spacing: 8,
+                      children: d.allergens
+                          .map(
+                            (a) => Chip(
+                          label: Text(a.label),
+                        ),
+                      )
+                          .toList(),
+                    ),
+                  const SizedBox(height: 24),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton(
+                      onPressed: () {
+                        ref.read(cartProvider.notifier).addDish(d, _servings);
 
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              '${d.name} x$_servings добавлено в корзину',
+                            ),
+                          ),
+                        );
+                      },
+                      child: const Text('Добавить в корзину'),
+                    ),
+                  ),
+
+                ],
+              ),
+            ),
           ],
         ),
+      ),
+    );
   }
 }

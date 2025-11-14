@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../providers/profile_provider.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -18,7 +19,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     _formKey.currentState!.save();
 
-
+    final old = ref.read(profileProvider);
+    ref.read(profileProvider.notifier).state = old.copyWith(
+      name: _name,
+      email: _email,
+    );
 
     // Переход на главный экран, экран логина из стека убираем
     Navigator.of(context).pushReplacementNamed('/home');
