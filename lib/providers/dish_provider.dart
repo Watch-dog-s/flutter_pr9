@@ -18,7 +18,7 @@ final dishesProvider = Provider<List<Dish>>((ref) {
       protein: 28,
       fat: 24,
       carbs: 92,
-      allergens: {Allergen.gluten, Allergen.lactose},
+      allergens: {Allergen.gluten},
       imageUrl: 'https://cdn-icons-png.flaticon.com/512/6978/6978255.png',
     ),
     Dish(
@@ -30,7 +30,7 @@ final dishesProvider = Provider<List<Dish>>((ref) {
       protein: 26,
       fat: 10,
       carbs: 24,
-      allergens: {Allergen.lactose},
+      allergens: {Allergen.soy},
       imageUrl: 'https://cdn-icons-png.flaticon.com/512/1046/1046784.png'
       ,
     ),
@@ -43,7 +43,7 @@ final dishesProvider = Provider<List<Dish>>((ref) {
       protein: 18,
       fat: 16,
       carbs: 62,
-      allergens: {Allergen.soy},
+      allergens: {},
       imageUrl:
       'https://cdn-icons-png.flaticon.com/512/7653/7653704.png',
     ),
@@ -56,7 +56,7 @@ final dishesProvider = Provider<List<Dish>>((ref) {
       protein: 32,
       fat: 28,
       carbs: 74,
-      allergens: {Allergen.gluten, Allergen.lactose, Allergen.seafood},
+      allergens: {},
       imageUrl:
       'https://cdn-icons-png.flaticon.com/512/3075/3075977.png'
       ,
@@ -70,7 +70,7 @@ final dishesProvider = Provider<List<Dish>>((ref) {
       protein: 6,
       fat: 22,
       carbs: 46,
-      allergens: {Allergen.gluten, Allergen.nuts},
+      allergens: {},
       imageUrl:
       'https://cdn-icons-png.flaticon.com/512/2202/2202750.png',
     ),
